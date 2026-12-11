@@ -29,3 +29,10 @@ body{zoom:1.06}
 :root[data-theme="light"] .secondary{background:#f0f2f5;border-color:#d5dbe4;color:#303744}
 :root[data-theme="light"] .mode-switch{border-color:#dfe3e9}
 :root[data-theme="light"] .mode-switch button.chosen{background:#e8edf4;color:#202630}
+
+/* Theme switch control */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:1px solid #596576;border-radius:7px;background:#292f38;color:#e9edf3;font-size:12px;font-weight:600;white-space:nowrap}
+.theme-toggle:hover{background:#394352}
+.welcome-theme{position:fixed;top:20px;right:24px;z-index:5}
+:root[data-theme="light"] .theme-toggle{background:#fff;border-color:#cbd3de;color:#303744}
+:root[data-theme="light"] .theme-toggle:hover{background:#edf1f6}
