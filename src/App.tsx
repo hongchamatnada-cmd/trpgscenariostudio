@@ -64,3 +64,4 @@ function App(){
 function Stat({label,value}:{label:string;value:number}){return <div className="stat-card"><span>{label}</span><b>{value.toString().padStart(2,'0')}</b></div>}
 function Field({label,children}:{label:string;children:any}){return <label className="field"><span>{label}</span>{children}</label>}
 function Empty({text}:{text:string}){return <div className="empty"><div className="empty-icon"><NotebookPen size={20}/></div><p>{text}</p></div>}
+export default App;
