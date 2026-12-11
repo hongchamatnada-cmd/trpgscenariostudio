@@ -47,7 +47,7 @@ function App(){
  const exportJSON=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'scenario-studio-backup.json');notify('백업 파일을 만들었습니다')};
  const importJSON=(file:File)=>{const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(String(r.result));if(!x.projects||!Array.isArray(x.projects))throw Error();setDb(x);notify('백업을 복원했습니다')}catch{notify('올바른 백업 파일이 아닙니다')}};r.readAsText(file)};
  const download=(blob:Blob,name:string)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)};
- const exportMarkdown=()=>{const md=[`# ${project?.title||'시나리오'}`,project?.synopsis||'',...db.chapters.map(ch=>`## ${ch.title}\n\n${db.scenes.filter(s=>s.chapterId===ch.id).map(s=>`### ${s.title}\n\n${s.content}`).join('\n\n')}`)].join('\n\n');download(new Blob([md],{type:'text/markdown;charset=utf-8'}),'scenario.md')};
+ const exportMarkdown=()=>{const md=[`# ${project?.title||'시나리오'}`,project?.synopsis||'',...db.scenes.map(scene=>`## ${scene.title}\n\n${scene.content}`)].join('\n\n');download(new Blob([md],{type:'text/markdown;charset=utf-8'}),'scenario.md')};
  const printPDF=()=>{window.print()};
  const activeScene=db.scenes.find(s=>s.id===selected);
  const activeItem=Object.values(collections).flatMap(c=>list(c.key)).find(x=>x.id===selected);
