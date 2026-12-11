@@ -36,3 +36,14 @@ body{zoom:1.06}
 .welcome-theme{position:fixed;top:20px;right:24px;z-index:5}
 :root[data-theme="light"] .theme-toggle{background:#fff;border-color:#cbd3de;color:#303744}
 :root[data-theme="light"] .theme-toggle:hover{background:#edf1f6}
+
+/* Plot canvas controls follow the active theme */
+:root[data-theme="light"] .react-flow__controls button{
+  background:#fff!important;
+  color:#303744!important;
+  fill:#303744!important;
+  border-color:#cbd3de!important;
+}
+:root[data-theme="light"] .react-flow__controls button:hover{background:#edf1f6!important}
+:root[data-theme="light"] .react-flow__minimap{background:#fff!important}
+:root[data-theme="light"] .graph-hint{color:#596273}
