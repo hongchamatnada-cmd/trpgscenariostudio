@@ -45,3 +45,30 @@ body{zoom:1.06}
 .welcome-theme{position:fixed;top:20px;right:24px;z-index:5}
 :root[data-theme="light"] .theme-toggle{background:#fff;border-color:#cbd3de;color:#303744}
 :root[data-theme="light"] .theme-toggle:hover{background:#edf1f6}
+
+
+/* Expanded writing and print layout */
+.handout-insert{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 4px;border-bottom:1px solid #363d47}
+.handout-insert select{background:#292f38;border:1px solid #424a56;color:#dbe0e8;border-radius:6px;padding:8px 10px;font-size:12px;min-width:220px}
+.handout-insert small{font-size:11px;color:#929aa7}
+.markdown-area{min-height:520px;white-space:pre-wrap}
+:root[data-theme="light"] .handout-insert select{background:#f7f8fa;border-color:#d5dbe4;color:#252a32}
+@media print{
+  @page{size:A4;margin:10mm}
+  .print-area{padding:0!important;width:100%;max-width:none;color:#111;font-size:10pt}
+  .print-opening{break-after:auto;page-break-after:auto}
+  .print-opening h1{font-size:23pt;margin:0 0 12pt}
+  .print-opening h2{font-size:14pt;margin:12pt 0 5pt}
+  .print-opening p,.print-opening pre{font-size:10pt;line-height:1.55;margin:4pt 0}
+  .print-section{width:100%;break-inside:auto;page-break-inside:auto}
+  .print-section>h2{font-size:18pt;margin:0 0 16pt;padding-bottom:7pt;border-bottom:1px solid #777}
+  .print-article{break-inside:avoid;page-break-inside:avoid;margin:0 0 14pt}
+  .print-article h3{font-size:12pt;margin:0 0 6pt}
+  .print-article pre,.print-markdown{white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Noto Sans KR',sans-serif;font-size:9.5pt;line-height:1.65;margin:0}
+  .embedded-handout{border:1.5px solid #555;padding:12pt 14pt;margin:12pt 0;break-inside:avoid;page-break-inside:avoid}
+  .embedded-handout b{display:block;font-size:11pt;margin-bottom:7pt}
+  .embedded-handout pre{white-space:pre-wrap;font-size:9.5pt;line-height:1.6}
+  .hidden-print .print-section{break-before:page;page-break-before:always}
+  .hidden-print .print-section:first-of-type{break-before:page;page-break-before:always}
+  .hidden-print .print-opening{break-after:auto;page-break-after:auto}
+}
