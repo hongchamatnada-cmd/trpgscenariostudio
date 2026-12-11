@@ -78,3 +78,6 @@ body{zoom:1.06}
 .handout-preview .embedded-handout b{display:block;margin-bottom:8px;font-size:12px;color:inherit}
 .handout-preview .embedded-handout pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:12px;line-height:1.7;margin:0}
 :root[data-theme="light"] .handout-preview .embedded-handout{background:#f7f9fc;border-color:#aeb9c8}
+
+.handout-preview .preview-label{font-size:10px;letter-spacing:.08em;color:#929aa7;margin:14px 0 8px}
+.handout-preview .handout-context{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:12px;line-height:1.8;margin:8px 0;color:inherit}
