@@ -23,7 +23,7 @@ function App(){
  const [speaker,setSpeaker]=useState('');
  const [handoutToInsert,setHandoutToInsert]=useState('');
  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('scenario-studio-theme',theme)},[theme]);
- useEffect(()=>{get<DB>('scenario-studio-db').then(v=>{if(v)setDb(v);setReady(true)}).catch(()=>setReady(true));},[]);
+ useEffect(()=>{get<DB>('scenario-studio-db').then(v=>{if(v){const cleaned={...v,scenes:(v.scenes||[]).map(scene=>({...scene,content:(scene.content||'').replace(/제\s*1\s*장\s*도입/g,'')}))};setDb(cleaned)}setReady(true)}).catch(()=>setReady(true));},[]);
  useEffect(()=>{if(!ready)return;const t=setTimeout(()=>{set('scenario-studio-db',db).then(()=>{setToast('저장됨');setTimeout(()=>setToast(''),1600)}).catch(()=>setToast('저장 실패 · 백업을 확인해 주세요'))},700);return()=>clearTimeout(t)},[db,ready]);
  useEffect(()=>{if(!ready)return;setDb(d=>{const old=d.publicNpcs||[];if(!old.length)return d;const known=new Set((d.characters||[]).map(x=>x.id));const migrated=old.filter(x=>!known.has(x.id)).map(x=>({...x,isPublic:true}));return {...d,characters:[...(d.characters||[]),...migrated],publicNpcs:[]}})},[ready]);
  const project=db.projects.find(p=>p.id===db.activeProjectId);
